@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jadwal - Jadwal Perkuliahan Mahasiswa</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <div class="brand">Jadwal Perkuliahan Mahasiswa</div>
+
+    <nav class="nav">
+      <a href="home.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+      <a href="jadwal.html" class="nav-link active"><i class="fa-regular fa-calendar-days"></i><span>Jadwal</span></a>
+      <a href="aktivitas.html" class="nav-link"><i class="fa-solid fa-list-check"></i><span>Input Aktivitas</span></a>
+    </nav>
+
+    <div class="actions">
+      <div class="dropdown" id="opts-jadwal">
+        <button class="btn ghost" onclick="toggleDropdown('opts-jadwal')"><i class="fa-solid fa-gear"></i></button>
+        <div class="dropdown-menu">
+          <a href="profil.html"><i class="fa-regular fa-user"></i> Profil</a>
+          <a href="password.html"><i class="fa-solid fa-key"></i> Ubah Password</a>
+          <a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="card full">
+      <div class="card-head">
+        <h3><i class="fa-regular fa-calendar"></i> Jadwal Kuliah Mingguan</h3>
+        <p class="muted">Tambah jadwal secara manual atau impor dari file untuk menampilkan seluruh kegiatan kuliahmu.</p>
+      </div>
+
+      <!-- FORM TAMBAH JADWAL -->
+      <div class="form-inline form-schedule">
+        <input type="text" id="matkul" placeholder="Nama Mata Kuliah" />
+        <input type="text" id="dosen" placeholder="Nama Dosen" />
+        <input type="text" id="ruang" placeholder="Ruang" />
+        <select id="hari">
+          <option value="">Pilih Hari</option>
+          <option>Senin</option>
+          <option>Selasa</option>
+          <option>Rabu</option>
+          <option>Kamis</option>
+          <option>Jumat</option>
+          <option>Sabtu</option>
+          <option>Minggu</option>
+        </select>
+        <input type="time" id="jamMulai" />
+        <input type="time" id="jamSelesai" />
+        <input type="text" id="catatan" placeholder="Catatan (opsional)" />
+        <button class="btn primary" onclick="addSchedule()"><i class="fa-solid fa-plus"></i> Tambah</button>
+      </div>
+
+      <!-- IMPOR FILE -->
+      <div class="import-area">
+        <label for="fileInput" class="btn ghost"><i class="fa-solid fa-file-import"></i> Impor Jadwal</label>
+        <input type="file" id="fileInput" accept=".csv,.json" style="display:none" onchange="importSchedule(event)" />
+        <p class="muted small">Format file yang didukung: .csv atau .json</p>
+      </div>
+
+      <!-- GRID JADWAL -->
+      <div class="week-grid" id="weekGrid">
+        <!-- jadwal tiap hari akan muncul di sini -->
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
